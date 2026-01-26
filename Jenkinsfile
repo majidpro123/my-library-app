@@ -112,8 +112,8 @@ pipeline {
                     # 3. WAJIB: Download image terbaru dari Docker Hub
                     docker-compose pull
 
-                    # 4. Nyalakan container dengan memaksa buat ulang
-                    docker-compose up -d --force-recreate
+                    # 4. Nyalakan ulang (Build ulang prometheus & force recreate app)
+                    docker-compose up -d --build --force-recreate
                 '''
                 
                 // HEALTH CHECK
