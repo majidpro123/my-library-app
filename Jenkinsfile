@@ -140,9 +140,25 @@ pipeline {
     }
     
     post {
+        // 1. Selalu bersihkan workspace (Housekeeping)
         always {
             cleanWs()
         }
-    }
 
+        // 2. Notifikasi jika SUKSES (Memenuhi Syarat: Pipeline status notification)
+        success {
+            echo 'Mengirim email sukses...'
+            mail to: 'majidramadhani@gmail.com',
+                 subject: "SUCCESS: Library App Build #${env.BUILD_NUMBER}",
+                 body: "Selamat! Pipeline Build #${env.BUILD_NUMBER} berhasil.\n\nDocker Image: ${DOCKER_IMAGE}:${DOCKER_TAG}\nLink Build: ${env.BUILD_URL}"
+        }
+
+        // 3. Notifikasi jika GAGAL (Memenuhi Syarat: Build failure alerts)
+        failure {
+            echo 'Mengirim email failure...'
+            mail to: 'majidramadhani@gmail.com',
+                 subject: "FAILURE: Library App Build #${env.BUILD_NUMBER}",
+                 body: "Perhatian! Build #${env.BUILD_NUMBER} GAGAL.\n\nSilakan cek logs di sini: ${env.BUILD_URL}"
+        }
+    }
 }
