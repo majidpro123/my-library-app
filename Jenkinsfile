@@ -81,13 +81,19 @@ pipeline {
             steps {
                 echo 'Deploying to Staging...'
                 sh '''
-                    docker rm -f perpustakaan-app perpustakaan-db || true
+                    # 1. Matikan container lama
                     docker-compose down --volumes --remove-orphans || true
-                    docker-compose up -d
+                    
+                    # 2. PAKSA download image terbaru dari Docker Hub (INI KUNCINYA)
+                    docker-compose pull
+
+                    # 3. Nyalakan kembali dengan memaksa pembuatan ulang container
+                    docker-compose up -d --force-recreate
                 '''
-                // HEALTH CHECK (Menutup Kekurangan 2)
+                
+                // HEALTH CHECK
                 echo 'Verifying Staging Deployment...'
-                sleep 10 // Tunggu aplikasi loading
+                sleep 15 // Tambah waktu sedikit biar aman
                 sh 'curl -f http://host.docker.internal:8000/api/books || exit 1'
             }
         }
