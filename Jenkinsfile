@@ -145,20 +145,28 @@ pipeline {
             cleanWs()
         }
 
-        // 2. Notifikasi jika SUKSES (Memenuhi Syarat: Pipeline status notification)
+        // 2. Simulasi Notifikasi SUKSES
         success {
-            echo 'Mengirim email sukses...'
-            mail to: 'majidramadhani@gmail.com',
-                 subject: "SUCCESS: Library App Build #${env.BUILD_NUMBER}",
-                 body: "Selamat! Pipeline Build #${env.BUILD_NUMBER} berhasil.\n\nDocker Image: ${DOCKER_IMAGE}:${DOCKER_TAG}\nLink Build: ${env.BUILD_URL}"
+            script {
+                echo "---------------------------------------------------------"
+                echo "✅ PIPELINE SUCCESS - NOTIFICATION SIMULATION"
+                echo "To: majidramadhani@gmail.com"
+                echo "Subject: SUCCESS: Library App Build #${env.BUILD_NUMBER}"
+                echo "Body: Deployment berhasil! Docker Image: ${DOCKER_IMAGE}:${DOCKER_TAG}"
+                echo "---------------------------------------------------------"
+            }
         }
 
-        // 3. Notifikasi jika GAGAL (Memenuhi Syarat: Build failure alerts)
+        // 3. Simulasi Notifikasi GAGAL
         failure {
-            echo 'Mengirim email failure...'
-            mail to: 'majidramadhani@gmail.com',
-                 subject: "FAILURE: Library App Build #${env.BUILD_NUMBER}",
-                 body: "Perhatian! Build #${env.BUILD_NUMBER} GAGAL.\n\nSilakan cek logs di sini: ${env.BUILD_URL}"
+            script {
+                echo "---------------------------------------------------------"
+                echo "❌ PIPELINE FAILED - NOTIFICATION SIMULATION"
+                echo "To: majidramadhani@gmail.com"
+                echo "Subject: FAILED: Library App Build #${env.BUILD_NUMBER}"
+                echo "Body: Silakan cek logs Jenkins untuk debugging."
+                echo "---------------------------------------------------------"
+            }
         }
     }
 }
