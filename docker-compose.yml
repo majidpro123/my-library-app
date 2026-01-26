@@ -3,7 +3,9 @@ version: '3.8'
 services:
   # Service 1: Aplikasi Python Kita
   web:
-    build: .
+    # HAPUS baris 'build: .' dan ganti dengan 'image'
+    image: majidpro123/library-app:latest
+    
     container_name: perpustakaan-app
     restart: always
     ports:
@@ -16,7 +18,7 @@ services:
     networks:
       - app-network
 
-  # Service 2: Database (Persiapan Requirement Kelompok 3)
+  # Service 2: Database
   db:
     image: postgres:13-alpine
     container_name: perpustakaan-db
