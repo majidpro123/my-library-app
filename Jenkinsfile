@@ -3,7 +3,7 @@ pipeline {
     
     environment {
         // GANTI 'majid' DENGAN USERNAME DOCKER HUB ANDA SENDIRI
-        DOCKER_IMAGE = 'majid/library-app' 
+        DOCKER_IMAGE = 'majidpro123/library-app' 
         DOCKER_TAG = "${BUILD_NUMBER}"
     }
 
