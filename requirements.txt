@@ -1,8 +1,8 @@
 flask==3.0.0
-gunicorn==22.0.0        # Diupdate dari 21.2.0 (Fix CVE-2024-1135)
+gunicorn==22.0.0        
 pytest==7.4.3
 pytest-cov==4.1.0
 pylint==3.0.2
-black==24.3.0           # Diupdate dari 23.11.0 (Fix CVE-2024-21503)
-requests==2.32.3        # Diupdate dari 2.31.0 (Fix CVE-2024-35195)
+black==24.3.0           
+requests==2.32.3        
 prometheus-flask-exporter==0.23.0

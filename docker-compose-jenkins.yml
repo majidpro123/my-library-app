@@ -1,7 +1,7 @@
 version: '3.8'
 services:
   jenkins:
-    # Ganti 'image' dengan 'build' agar menggunakan Dockerfile.jenkins tadi
+    # Ganti 'image' dengan 'build' agar menggunakan Dockerfile.jenkins 
     build:
       context: .
       dockerfile: Dockerfile.jenkins
@@ -14,8 +14,6 @@ services:
       - 50000:50000
     volumes:
       - jenkins_home:/var/jenkins_home
-      # PENTING: Kita HANYA mount socket-nya saja
-      # Ini adalah "jendela" agar Jenkins bisa memerintah Docker Desktop di Windows
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - DOCKER_HOST=unix:///var/run/docker.sock
