@@ -2,7 +2,6 @@ pipeline {
     agent any
     
     environment {
-        // Sesuaikan dengan Username Docker Hub Anda
         DOCKER_IMAGE = 'majidpro123/library-app' 
         DOCKER_TAG = "${BUILD_NUMBER}"
     }
@@ -62,8 +61,6 @@ pipeline {
                     pytest --cov=app tests/ --cov-report=html:coverage_html
                 '''
                 
-                // --- INI PERUBAHANNYA ---
-                // Kita simpan arsip DI SINI (saat file masih ada), bukan di akhir.
                 archiveArtifacts artifacts: 'requirements.txt, app/**/*.py', fingerprint: true
             }
             post {
@@ -123,7 +120,7 @@ pipeline {
             }
         }
 
-        // PRODUCTION SEMI-AUTO (Menutup Kekurangan 1)
+        // PRODUCTION SEMI-AUTO
         stage('Approval Production') {
             steps {
                 input message: 'Staging Sukses. Lanjut deploy ke Production?', ok: 'Deploy Now!'
@@ -133,7 +130,6 @@ pipeline {
         stage('Deploy Production') {
             steps {
                 echo 'Deploying to Production Server (Simulasi)...'
-                // Karena di laptop cuma ada satu, kita anggap sukses jika staging aman
                 echo 'Production Deployment Success!'
             }
         }

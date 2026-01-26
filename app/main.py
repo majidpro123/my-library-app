@@ -15,14 +15,12 @@ books = [
     {"id": 3, "title": "makananku", "author": "jokowi"}
 ]
 
-# --- 1. ROUTE ROOT (Health Check) ---
-# Ini yang dicari oleh test_health_check
+#  1. ROUTE ROOT (Health Check) ---
 @app.route('/', methods=['GET'])
 def home():
     return "Library API is Running!", 200
 
-# --- 2. ROUTE API BOOKS (GET & POST) ---
-# Ini yang dicari oleh test_add_book dan get_books
+#  2. ROUTE API BOOKS (GET & POST) ---
 @app.route('/api/books', methods=['GET', 'POST'])
 def manage_books():
     if request.method == 'GET':

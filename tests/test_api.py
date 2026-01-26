@@ -13,7 +13,6 @@ def test_health_check(client):
     """
     response = client.get("/")
     assert response.status_code == 200
-    # PERBAIKAN: Cek isi respon berupa text, bukan JSON
     assert b"Library API is Running!" in response.data
 
 def test_get_books(client):
