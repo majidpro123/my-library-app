@@ -21,9 +21,13 @@ pipeline {
                 sh '''
                     python3 -m venv venv
                     . venv/bin/activate
+                    
+                    # [SECURITY FIX] Update pip ke versi terbaru agar lolos scan
+                    pip install --upgrade pip
+                    
                     pip install -r requirements.txt
                     
-                    # TAMBAHAN: Install Scanner Keamanan
+                    # [SECURITY] Install Scanner Keamanan
                     pip install safety
                 '''
             }
