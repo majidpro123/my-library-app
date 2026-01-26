@@ -118,6 +118,11 @@ pipeline {
     }
     
     post {
+        success {
+            // MENUTUP SYARAT NO. 5 (Artifact Archiving)
+            // Simpan file requirements dan folder app sebagai bukti build berhasil
+            archiveArtifacts artifacts: 'requirements.txt, app/**/*.py', fingerprint: true
+        }
         always {
             cleanWs()
         }
