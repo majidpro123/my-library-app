@@ -22,16 +22,26 @@ pipeline {
                     python3 -m venv venv
                     . venv/bin/activate
                     pip install -r requirements.txt
+                    
+                    # TAMBAHAN: Install Scanner Keamanan
+                    pip install safety
                 '''
             }
         }
 
-        stage('Code Quality') {
+        stage('Code Quality & Security') {  // Ganti nama stage biar keren
             steps {
-                echo 'Cek Kualitas Kode (Gate 1)...'
+                echo 'Cek Kualitas Kode & Keamanan (Gate 1)...'
                 sh '''
                     . venv/bin/activate
+                    
+                    # 1. STATIC ANALYSIS (Linting)
+                    echo "Jalankan Pylint..."
                     pylint --fail-under=5.0 app/
+                    
+                    # 2. SECURITY SCANNING (Menutup Syarat OWASP/Dependency Check)
+                    echo "Jalankan Security Scan..."
+                    safety check
                 '''
             }
         }
@@ -127,5 +137,5 @@ pipeline {
             cleanWs()
         }
     }
-    
+
 }
