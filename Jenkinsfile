@@ -41,8 +41,13 @@ pipeline {
                 echo 'Menjalankan Test (Gate 2)...'
                 sh '''
                     . venv/bin/activate
+                    pylint --fail-under=5.0 app/
                     pytest --cov=app tests/ --cov-report=html:coverage_html
                 '''
+                
+                // --- INI PERUBAHANNYA ---
+                // Kita simpan arsip DI SINI (saat file masih ada), bukan di akhir.
+                archiveArtifacts artifacts: 'requirements.txt, app/**/*.py', fingerprint: true
             }
             post {
                 always {
@@ -118,13 +123,9 @@ pipeline {
     }
     
     post {
-        success {
-            // MENUTUP SYARAT NO. 5 (Artifact Archiving)
-            // Simpan file requirements dan folder app sebagai bukti build berhasil
-            archiveArtifacts artifacts: 'requirements.txt, app/**/*.py', fingerprint: true
-        }
         always {
             cleanWs()
         }
     }
+    
 }
