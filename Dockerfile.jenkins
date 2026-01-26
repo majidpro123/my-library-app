@@ -1,0 +1,20 @@
+FROM jenkins/jenkins:lts
+
+USER root
+
+# 1. Update secukupnya & install curl (alat download)
+RUN apt-get update && apt-get install -y curl tar
+
+# 2. Download Docker CLI Versi Stabil (Static Binary)
+# Kita pakai versi 20.10.x yang paling stabil dan kompatibel
+RUN curl -fsSL https://download.docker.com/linux/static/stable/x86_64/docker-20.10.24.tgz -o docker.tgz \
+    && tar xzvf docker.tgz \
+    && mv docker/docker /usr/bin/ \
+    && rm -rf docker docker.tgz
+
+# 3. Buat grup docker agar permission aman
+# '|| true' artinya: kalau grup sudah ada, jangan error, lanjut saja
+RUN groupadd -g 999 docker || true && \
+    usermod -aG docker jenkins
+
+USER jenkins

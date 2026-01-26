@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # Service 1: Aplikasi Python Kita
+  web:
+    build: .
+    container_name: perpustakaan-app
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - FLASK_ENV=production
+      - DATABASE_URL=postgresql://user:password@db:5432/perpustakaan_db
+    depends_on:
+      - db
+    networks:
+      - app-network
+
+  # Service 2: Database (Persiapan Requirement Kelompok 3)
+  db:
+    image: postgres:13-alpine
+    container_name: perpustakaan-db
+    restart: always
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=perpustakaan_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+# Network agar kedua container bisa saling komunikasi
+networks:
+  app-network:
+    driver: bridge
+
+# Volume agar data database tidak hilang saat container mati
+volumes:
+  postgres_data:

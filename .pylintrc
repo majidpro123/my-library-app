@@ -1,0 +1,7 @@
+[MASTER]
+ignore=tests
+
+[MESSAGES CONTROL]
+disable=C0114, C0115, C0116
+# C0114-116 mendisable requirement docstring wajib di setiap baris, 
+# aktifkan kembali jika ingin sangat ketat.
