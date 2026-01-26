@@ -11,6 +11,7 @@ app = Flask(__name__)
 books_db = [
     {"id": 1, "title": "DevOps Handbook", "author": "Gene Kim"},
     {"id": 2, "title": "Python Crash Course", "author": "Eric Matthes"},
+    {"id": 3, "title": "makananku", "author": "jokowi"},
 ]
 
 
