@@ -2,7 +2,7 @@ pipeline {
     agent any
     
     environment {
-        // GANTI 'majid' DENGAN USERNAME DOCKER HUB ANDA SENDIRI
+        // Sesuaikan dengan Username Docker Hub Anda
         DOCKER_IMAGE = 'majidpro123/library-app' 
         DOCKER_TAG = "${BUILD_NUMBER}"
     }
@@ -28,19 +28,17 @@ pipeline {
 
         stage('Code Quality') {
             steps {
-                echo 'Cek Kualitas Kode...'
-                // Pylint score minimal 5 agar lulus
+                echo 'Cek Kualitas Kode (Gate 1)...'
                 sh '''
                     . venv/bin/activate
-                    pylint --fail-under=5.0 app/ || true 
+                    pylint --fail-under=5.0 app/
                 '''
-                // Catatan: "|| true" ditambahkan sementara agar pipeline tidak stop kalau score jelek
             }
         }
 
         stage('Unit Testing') {
             steps {
-                echo 'Menjalankan Test...'
+                echo 'Menjalankan Test (Gate 2)...'
                 sh '''
                     . venv/bin/activate
                     pytest --cov=app tests/ --cov-report=html:coverage_html
@@ -71,7 +69,6 @@ pipeline {
         stage('Push Image') {
             steps {
                 script {
-                    // Pastikan ID credentials di Jenkins bernama 'docker-hub-login'
                     docker.withRegistry('', 'docker-hub-login') {
                         dockerImage.push()
                         dockerImage.push('latest')
@@ -82,10 +79,30 @@ pipeline {
         
         stage('Deploy Staging') {
             steps {
+                echo 'Deploying to Staging...'
                 sh '''
-                    docker-compose down || true
+                    docker rm -f perpustakaan-app perpustakaan-db || true
                     docker-compose up -d
                 '''
+                // HEALTH CHECK (Menutup Kekurangan 2)
+                echo 'Verifying Staging Deployment...'
+                sleep 10 // Tunggu aplikasi loading
+                sh 'curl -f http://localhost:8000/api/books || exit 1'
+            }
+        }
+
+        // PRODUCTION SEMI-AUTO (Menutup Kekurangan 1)
+        stage('Approval Production') {
+            steps {
+                input message: 'Staging Sukses. Lanjut deploy ke Production?', ok: 'Deploy Now!'
+            }
+        }
+
+        stage('Deploy Production') {
+            steps {
+                echo 'Deploying to Production Server (Simulasi)...'
+                // Karena di laptop cuma ada satu, kita anggap sukses jika staging aman
+                echo 'Production Deployment Success!'
             }
         }
     }
