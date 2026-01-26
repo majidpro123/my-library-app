@@ -1,42 +1,37 @@
 version: '3.8'
 
 services:
-  # Service 1: Aplikasi Python Kita
   web:
-    # HAPUS baris 'build: .' dan ganti dengan 'image'
     image: majidpro123/library-app:latest
-    
     container_name: perpustakaan-app
     restart: always
     ports:
       - "8000:8000"
-    environment:
-      - FLASK_ENV=production
-      - DATABASE_URL=postgresql://user:password@db:5432/perpustakaan_db
-    depends_on:
-      - db
     networks:
       - app-network
 
-  # Service 2: Database
-  db:
-    image: postgres:13-alpine
-    container_name: perpustakaan-db
-    restart: always
-    environment:
-      - POSTGRES_USER=user
-      - POSTGRES_PASSWORD=password
-      - POSTGRES_DB=perpustakaan_db
+  # --- TAMBAHAN 1: PROMETHEUS (Database Monitoring) ---
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: monitoring-prometheus
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
     networks:
       - app-network
 
-# Network agar kedua container bisa saling komunikasi
+  # --- TAMBAHAN 2: GRAFANA (Dashboard Keren) ---
+  grafana:
+    image: grafana/grafana:latest
+    container_name: monitoring-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin  # Password login grafana
+    networks:
+      - app-network
+
 networks:
   app-network:
     driver: bridge
-
-# Volume agar data database tidak hilang saat container mati
-volumes:
-  postgres_data:
