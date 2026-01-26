@@ -36,8 +36,6 @@ pipeline {
             }
         }
 
-        // ... stage sebelumnya ...
-
         stage('Unit Testing') {
             steps {
                 echo 'Menjalankan Test (Gate 2)...'
@@ -47,7 +45,8 @@ pipeline {
                     pytest --cov=app tests/ --cov-report=html:coverage_html
                 '''
                 
-                // PINDAHKAN KODE ARTIFACT KE SINI (Agar aman tersimpan sebelum dihapus)
+                // --- INI PERUBAHANNYA ---
+                // Kita simpan arsip DI SINI (saat file masih ada), bukan di akhir.
                 archiveArtifacts artifacts: 'requirements.txt, app/**/*.py', fingerprint: true
             }
             post {
@@ -61,15 +60,6 @@ pipeline {
                         reportName: 'Coverage Report'
                     ])
                 }
-            }
-        }
-
-        // ... stage deploy dan lainnya ...
-
-        // HAPUS bagian success { archiveArtifacts ... } di paling bawah
-        post {
-            always {
-                cleanWs()
             }
         }
 
@@ -132,5 +122,10 @@ pipeline {
         }
     }
     
-
+    post {
+        always {
+            cleanWs()
+        }
+    }
+    
 }
