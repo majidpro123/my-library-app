@@ -10,25 +10,24 @@ services:
     networks:
       - app-network
 
-  # --- TAMBAHAN 1: PROMETHEUS (Database Monitoring) ---
+  # --- PERUBAHAN DI SINI ---
   prometheus:
-    image: prom/prometheus:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.prometheus
     container_name: monitoring-prometheus
-    volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml
     ports:
       - "9090:9090"
     networks:
       - app-network
 
-  # --- TAMBAHAN 2: GRAFANA (Dashboard Keren) ---
   grafana:
     image: grafana/grafana:latest
     container_name: monitoring-grafana
     ports:
       - "3000:3000"
     environment:
-      - GF_SECURITY_ADMIN_PASSWORD=admin  # Password login grafana
+      - GF_SECURITY_ADMIN_PASSWORD=admin
     networks:
       - app-network
 
