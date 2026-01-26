@@ -82,6 +82,7 @@ pipeline {
                 echo 'Deploying to Staging...'
                 sh '''
                     docker rm -f perpustakaan-app perpustakaan-db || true
+                    docker-compose down --volumes --remove-orphans || true
                     docker-compose up -d
                 '''
                 // HEALTH CHECK (Menutup Kekurangan 2)
