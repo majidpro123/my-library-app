@@ -88,7 +88,7 @@ pipeline {
                 // HEALTH CHECK (Menutup Kekurangan 2)
                 echo 'Verifying Staging Deployment...'
                 sleep 10 // Tunggu aplikasi loading
-                sh 'curl -f http://localhost:8000/api/books || exit 1'
+                sh 'curl -f http://host.docker.internal:8000/api/books || exit 1'
             }
         }
 
