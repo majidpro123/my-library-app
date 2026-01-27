@@ -13,7 +13,9 @@ def test_health_check(client):
     """
     response = client.get("/")
     assert response.status_code == 200
-    assert b"Library API is Running!" in response.data
+    # PERBAIKAN: Cek teks yang ada di HTML template (index.html)
+    # Kita mencari potongan judul halaman
+    assert b"Daftar Buku Perpustakaan" in response.data
 
 def test_get_books(client):
     """
