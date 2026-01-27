@@ -100,7 +100,7 @@ pipeline {
             steps {
                 echo 'Deploying to Staging...'
                 sh '''
-                    # 1. Hapus container lama (Opsional tapi bersih)
+                    # 1. Hapus container lama 
                     docker rm -f perpustakaan-app perpustakaan-db || true
                     
                     # 2. Matikan service
@@ -120,7 +120,7 @@ pipeline {
             }
         }
 
-        // PRODUCTION SEMI-AUTO
+        // PRODUCTION SEMI-AUTO(perstujuan deploy production)
         stage('Approval Production') {
             steps {
                 input message: 'Staging Sukses. Lanjut deploy ke Production?', ok: 'Deploy Now!'

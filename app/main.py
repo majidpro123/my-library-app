@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, render_template # <-- Tambah render_template
 from prometheus_flask_exporter import PrometheusMetrics
 
 app = Flask(__name__)
@@ -15,12 +15,13 @@ books = [
     {"id": 3, "title": "makananku", "author": "jokowi"}
 ]
 
-#  1. ROUTE ROOT (Health Check) ---
+# --- 1. ROUTE ROOT (Tampilkan HTML Tabel) ---
 @app.route('/', methods=['GET'])
 def home():
-    return "Library API is Running!", 200
+    # Mengirim data 'books' ke dalam file 'index.html'
+    return render_template('index.html', books=books)
 
-#  2. ROUTE API BOOKS (GET & POST) ---
+# --- 2. ROUTE API BOOKS (Tetap JSON untuk sistem lain) ---
 @app.route('/api/books', methods=['GET', 'POST'])
 def manage_books():
     if request.method == 'GET':
@@ -28,16 +29,12 @@ def manage_books():
     
     if request.method == 'POST':
         new_book = request.get_json()
-        
-        # Validasi input sederhana
         if not new_book or 'title' not in new_book or 'author' not in new_book:
             return jsonify({"error": "Invalid data"}), 400
             
-        # Tambah ID otomatis
         new_id = len(books) + 1
         new_book['id'] = new_id
         books.append(new_book)
-        
         return jsonify(new_book), 201
 
 if __name__ == '__main__':
