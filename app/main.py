@@ -13,7 +13,8 @@ books = [
     {"id": 1, "title": "DevOps", "author": "Riski"},
     {"id": 2, "title": "CI/CD", "author": "Adrian"},
     {"id": 3, "title": "Bal-balan", "author": "Majid"},
-    {"id": 4, "title": "Bakso Solo", "author": "Jokoewi"}
+    {"id": 4, "title": "Bakso Solo", "author": "Jokoewi"},
+    {"id": 5, "title": "Bakso malang", "author": "Jono"}
 ]
 
 # --- 1. ROUTE ROOT (Tampilkan HTML Tabel) ---
