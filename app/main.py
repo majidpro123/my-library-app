@@ -10,9 +10,10 @@ metrics.info('app_info', 'Application info', version='1.0.3')
 
 # Data Buku (Simulasi Database)
 books = [
-    {"id": 1, "title": "DevOps Handbook", "author": "Gene Kim"},
-    {"id": 2, "title": "Python Crash Course", "author": "Eric Matthes"},
-    {"id": 3, "title": "makananku", "author": "jokowi"}
+    {"id": 1, "title": "DevOps", "author": "Riski"},
+    {"id": 2, "title": "CI/CD", "author": "Adrian"},
+    {"id": 3, "title": "Bal-balan", "author": "Majid"},
+    {"id": 4, "title": "Bakso Solo", "author": "Jokoewi"}
 ]
 
 # --- 1. ROUTE ROOT (Tampilkan HTML Tabel) ---
