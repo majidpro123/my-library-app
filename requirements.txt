@@ -4,5 +4,5 @@ pytest==7.4.3
 pytest-cov==4.1.0
 pylint==3.0.2
 black==24.3.0           
-requests==2.32.3        
+requests==2.33.0        
 prometheus-flask-exporter==0.23.0
